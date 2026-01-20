@@ -1,0 +1,606 @@
+{
+  "videoRenderer": {
+    "videoId": "ykfQD1_WPBQ",
+    "thumbnail": {
+      "thumbnails": [
+        {
+          "url": "https://i.ytimg.com/vi/ykfQD1_WPBQ/hq720.jpg?sqp=-oaymwEjCOgCEMoBSFryq4qpAxUIARUAAAAAGAElAADIQj0AgKJDeAE=&rs=AOn4CLAHBapkBAp2G2Ce5Q8ztNoz8vt6eg",
+          "width": 360,
+          "height": 202
+        },
+        {
+          "url": "https://i.ytimg.com/vi/ykfQD1_WPBQ/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCEAH-61nZtc5gnF6ITlIeKRqt7CA",
+          "width": 720,
+          "height": 404
+        }
+      ]
+    },
+    "title": {
+      "runs": [
+        {
+          "text": "Do LLMs Understand? AI Pioneer Yann LeCun Spars with DeepMind’s Adam Brown."
+        }
+      ],
+      "accessibility": {
+        "accessibilityData": {
+          "label": "Do LLMs Understand? AI Pioneer Yann LeCun Spars with DeepMind’s Adam Brown. 1 घण्टा, 15 मिनेट"
+        }
+      }
+    },
+    "longBylineText": {
+      "runs": [
+        {
+          "text": "Pioneer Works",
+          "navigationEndpoint": {
+            "clickTrackingParams": "CPIDENwwGAAiEwidzIXmxJmSAxWeRfUFHcgVFxzKAQQV5NOp",
+            "commandMetadata": {
+              "webCommandMetadata": {
+                "url": "/@PioneerWorksVideo",
+                "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                "rootVe": 3611,
+                "apiUrl": "/youtubei/v1/browse"
+              }
+            },
+            "browseEndpoint": {
+              "browseId": "UCvz10aafWdDEvO_4ehcr0jQ",
+              "canonicalBaseUrl": "/@PioneerWorksVideo"
+            }
+          }
+        }
+      ]
+    },
+    "publishedTimeText": {
+      "simpleText": "1 महिना पहिले"
+    },
+    "lengthText": {
+      "accessibility": {
+        "accessibilityData": {
+          "label": "1 घण्टा, 15 मिनेट, 39 सेकेन्ड"
+        }
+      },
+      "simpleText": "1:15:39"
+    },
+    "viewCountText": {
+      "simpleText": "84,504 भ्यु"
+    },
+    "navigationEndpoint": {
+      "clickTrackingParams": "CPIDENwwGAAiEwidzIXmxJmSAxWeRfUFHcgVFxwyBnNlYXJjaFIKeWFubiBsZWN1bpoBAxD0JMoBBBXk06k=",
+      "commandMetadata": {
+        "webCommandMetadata": {
+          "url": "/watch?v=ykfQD1_WPBQ&pp=ygUKeWFubiBsZWN1bg%3D%3D",
+          "webPageType": "WEB_PAGE_TYPE_WATCH",
+          "rootVe": 3832
+        }
+      },
+      "watchEndpoint": {
+        "videoId": "ykfQD1_WPBQ",
+        "params": "qgMKeWFubiBsZWN1broDCwiN5-6py-nb7uYBugMLCLr4s--8kPj_4wG6AwsIl5SPgNXr4PfuAboDCwj405zI2MrQ-aoBugMKCJvXtLjT-tnZBroDCwi4pdKr8ejgpMkBugMKCNfA_YG35rCVe7oDCgi2r-nfpPKXmxG6AwoI7r-Q-a6w8aRFugMKCO7GyoOuwaOySLoDCginqNeTpYKztki6AyQSIlBMODBJNDFvVnhnbEstLWlzMTdVaG9IVm9zT0xGRUp6S1G6AwoI3sCBsPzoqY8CugMLCPmRkfGv4bLj5AG6AwsI543BgI2B_-6QAboDCgiTv8GoqN3Qpze6AwsI2fmq2_Pu18K0AboDCgiBv-WIj-KMwWu6AwoI-oqf5bC9s_0B8gMFDVR3cj0%3D",
+        "playerParams": "ygUKeWFubiBsZWN1bg%3D%3D",
+        "watchEndpointSupportedOnesieConfig": {
+          "html5PlaybackOnesieConfig": {
+            "commonConfig": {
+              "url": "https://rr3---sn-qi4pcxgoxu-cf5e.googlevideo.com/initplayback?source=youtube&oeis=1&c=WEB&oad=3200&ovd=3200&oaad=11000&oavd=11000&ocs=700&oewis=1&oputc=1&ofpcc=1&msp=1&odepv=1&id=ca47d00f5fd63c14&ip=2405%3Aacc0%3A1504%3Ad795%3A2cc1%3A7a95%3Aa054%3Abb4e&initcwndbps=1247500&mt=1768891486&oweuc=&pxtags=Cg4KAnR4Egg1MTUzOTgzMA&rxtags=Cg4KAnR4Egg1MTUzOTgzMA%2CCg4KAnR4Egg1MTUzOTgzMQ"
+            }
+          }
+        }
+      }
+    },
+    "badges": [
+      {
+        "metadataBadgeRenderer": {
+          "style": "BADGE_STYLE_TYPE_SIMPLE",
+          "label": "4K",
+          "trackingParams": "CPIDENwwGAAiEwidzIXmxJmSAxWeRfUFHcgVFxw="
+        }
+      }
+    ],
+    "ownerText": {
+      "runs": [
+        {
+          "text": "Pioneer Works",
+          "navigationEndpoint": {
+            "clickTrackingParams": "CPIDENwwGAAiEwidzIXmxJmSAxWeRfUFHcgVFxzKAQQV5NOp",
+            "commandMetadata": {
+              "webCommandMetadata": {
+                "url": "/@PioneerWorksVideo",
+                "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                "rootVe": 3611,
+                "apiUrl": "/youtubei/v1/browse"
+              }
+            },
+            "browseEndpoint": {
+              "browseId": "UCvz10aafWdDEvO_4ehcr0jQ",
+              "canonicalBaseUrl": "/@PioneerWorksVideo"
+            }
+          }
+        }
+      ]
+    },
+    "shortBylineText": {
+      "runs": [
+        {
+          "text": "Pioneer Works",
+          "navigationEndpoint": {
+            "clickTrackingParams": "CPIDENwwGAAiEwidzIXmxJmSAxWeRfUFHcgVFxzKAQQV5NOp",
+            "commandMetadata": {
+              "webCommandMetadata": {
+                "url": "/@PioneerWorksVideo",
+                "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                "rootVe": 3611,
+                "apiUrl": "/youtubei/v1/browse"
+              }
+            },
+            "browseEndpoint": {
+              "browseId": "UCvz10aafWdDEvO_4ehcr0jQ",
+              "canonicalBaseUrl": "/@PioneerWorksVideo"
+            }
+          }
+        }
+      ]
+    },
+    "trackingParams": "CPIDENwwGAAiEwidzIXmxJmSAxWeRfUFHcgVFxxAlPjY_vWB9KPKAQ==",
+    "showActionMenu": false,
+    "shortViewCountText": {
+      "accessibility": {
+        "accessibilityData": {
+          "label": "84 हजार भ्यु"
+        }
+      },
+      "simpleText": "84 हजार भ्यु"
+    },
+    "menu": {
+      "menuRenderer": {
+        "items": [
+          {
+            "menuServiceItemRenderer": {
+              "text": {
+                "runs": [
+                  {
+                    "text": "लाइनमा हाल्नुहोस्"
+                  }
+                ]
+              },
+              "icon": {
+                "iconType": "ADD_TO_QUEUE_TAIL"
+              },
+              "serviceEndpoint": {
+                "clickTrackingParams": "CPcDEP6YBBgPIhMIncyF5sSZkgMVnkX1BR3IFRccygEEFeTTqQ==",
+                "commandMetadata": {
+                  "webCommandMetadata": {
+                    "sendPost": true
+                  }
+                },
+                "signalServiceEndpoint": {
+                  "signal": "CLIENT_SIGNAL",
+                  "actions": [
+                    {
+                      "clickTrackingParams": "CPcDEP6YBBgPIhMIncyF5sSZkgMVnkX1BR3IFRccygEEFeTTqQ==",
+                      "addToPlaylistCommand": {
+                        "openMiniplayer": true,
+                        "videoId": "ykfQD1_WPBQ",
+                        "listType": "PLAYLIST_EDIT_LIST_TYPE_QUEUE",
+                        "onCreateListCommand": {
+                          "clickTrackingParams": "CPcDEP6YBBgPIhMIncyF5sSZkgMVnkX1BR3IFRccygEEFeTTqQ==",
+                          "commandMetadata": {
+                            "webCommandMetadata": {
+                              "sendPost": true,
+                              "apiUrl": "/youtubei/v1/playlist/create"
+                            }
+                          },
+                          "createPlaylistServiceEndpoint": {
+                            "videoIds": [
+                              "ykfQD1_WPBQ"
+                            ],
+                            "params": "CAQ%3D"
+                          }
+                        },
+                        "videoIds": [
+                          "ykfQD1_WPBQ"
+                        ],
+                        "videoCommand": {
+                          "clickTrackingParams": "CPcDEP6YBBgPIhMIncyF5sSZkgMVnkX1BR3IFRccygEEFeTTqQ==",
+                          "commandMetadata": {
+                            "webCommandMetadata": {
+                              "url": "/watch?v=ykfQD1_WPBQ",
+                              "webPageType": "WEB_PAGE_TYPE_WATCH",
+                              "rootVe": 3832
+                            }
+                          },
+                          "watchEndpoint": {
+                            "videoId": "ykfQD1_WPBQ",
+                            "watchEndpointSupportedOnesieConfig": {
+                              "html5PlaybackOnesieConfig": {
+                                "commonConfig": {
+                                  "url": "https://rr3---sn-qi4pcxgoxu-cf5e.googlevideo.com/initplayback?source=youtube&oeis=1&c=WEB&oad=3200&ovd=3200&oaad=11000&oavd=11000&ocs=700&oewis=1&oputc=1&ofpcc=1&msp=1&odepv=1&id=ca47d00f5fd63c14&ip=2405%3Aacc0%3A1504%3Ad795%3A2cc1%3A7a95%3Aa054%3Abb4e&initcwndbps=1247500&mt=1768891486&oweuc=&pxtags=Cg4KAnR4Egg1MTUzOTgzMA&rxtags=Cg4KAnR4Egg1MTUzOTgzMA%2CCg4KAnR4Egg1MTUzOTgzMQ"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "trackingParams": "CPcDEP6YBBgPIhMIncyF5sSZkgMVnkX1BR3IFRcc"
+            }
+          },
+          {
+            "menuNavigationItemRenderer": {
+              "text": {
+                "runs": [
+                  {
+                    "text": "प्लेलिस्टमा सेभ गर्नुहोस्"
+                  }
+                ]
+              },
+              "icon": {
+                "iconType": "BOOKMARK_BORDER"
+              },
+              "navigationEndpoint": {
+                "clickTrackingParams": "CPYDEJSsCRgQIhMIncyF5sSZkgMVnkX1BR3IFRccygEEFeTTqQ==",
+                "commandMetadata": {
+                  "webCommandMetadata": {
+                    "url": "https://accounts.google.com/ServiceLogin?service=youtube&uilel=3&passive=true&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Dne&hl=ne",
+                    "webPageType": "WEB_PAGE_TYPE_UNKNOWN",
+                    "rootVe": 83769
+                  }
+                },
+                "signInEndpoint": {
+                  "nextEndpoint": {
+                    "clickTrackingParams": "CPYDEJSsCRgQIhMIncyF5sSZkgMVnkX1BR3IFRccygEEFeTTqQ==",
+                    "showSheetCommand": {
+                      "panelLoadingStrategy": {
+                        "requestTemplate": {
+                          "panelId": "PAadd_to_playlist",
+                          "params": "-gYNCgt5a2ZRRDFfV1BCUQ%3D%3D"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "trackingParams": "CPYDEJSsCRgQIhMIncyF5sSZkgMVnkX1BR3IFRcc"
+            }
+          },
+          {
+            "menuServiceItemRenderer": {
+              "text": {
+                "runs": [
+                  {
+                    "text": "सेयर गर्नुहोस्"
+                  }
+                ]
+              },
+              "icon": {
+                "iconType": "SHARE"
+              },
+              "serviceEndpoint": {
+                "clickTrackingParams": "CPIDENwwGAAiEwidzIXmxJmSAxWeRfUFHcgVFxzKAQQV5NOp",
+                "commandMetadata": {
+                  "webCommandMetadata": {
+                    "sendPost": true,
+                    "apiUrl": "/youtubei/v1/share/get_share_panel"
+                  }
+                },
+                "shareEntityServiceEndpoint": {
+                  "serializedShareEntity": "Cgt5a2ZRRDFfV1BCUQ%3D%3D",
+                  "commands": [
+                    {
+                      "clickTrackingParams": "CPIDENwwGAAiEwidzIXmxJmSAxWeRfUFHcgVFxzKAQQV5NOp",
+                      "openPopupAction": {
+                        "popup": {
+                          "unifiedSharePanelRenderer": {
+                            "trackingParams": "CPUDEI5iIhMIncyF5sSZkgMVnkX1BR3IFRcc",
+                            "showLoadingSpinner": true
+                          }
+                        },
+                        "popupType": "DIALOG",
+                        "beReused": true
+                      }
+                    }
+                  ]
+                }
+              },
+              "trackingParams": "CPIDENwwGAAiEwidzIXmxJmSAxWeRfUFHcgVFxw=",
+              "hasSeparator": true
+            }
+          }
+        ],
+        "trackingParams": "CPIDENwwGAAiEwidzIXmxJmSAxWeRfUFHcgVFxw=",
+        "accessibility": {
+          "accessibilityData": {
+            "label": "कारबाहीको मेनु"
+          }
+        }
+      }
+    },
+    "channelThumbnailSupportedRenderers": {
+      "channelThumbnailWithLinkRenderer": {
+        "thumbnail": {
+          "thumbnails": [
+            {
+              "url": "https://yt3.ggpht.com/ExBhQwEp2wExUdDyMJQ86iSiAmrDsvbX-Bxxn5Whg84ndlHsUGzBZmJXIgKUm5OnBi1EQAxV=s68-c-k-c0x00ffffff-no-rj",
+              "width": 68,
+              "height": 68
+            }
+          ]
+        },
+        "navigationEndpoint": {
+          "clickTrackingParams": "CPIDENwwGAAiEwidzIXmxJmSAxWeRfUFHcgVFxzKAQQV5NOp",
+          "commandMetadata": {
+            "webCommandMetadata": {
+              "url": "/@PioneerWorksVideo",
+              "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+              "rootVe": 3611,
+              "apiUrl": "/youtubei/v1/browse"
+            }
+          },
+          "browseEndpoint": {
+            "browseId": "UCvz10aafWdDEvO_4ehcr0jQ",
+            "canonicalBaseUrl": "/@PioneerWorksVideo"
+          }
+        },
+        "accessibility": {
+          "accessibilityData": {
+            "label": "Pioneer Works नामक च्यानलमा जानुहोस्"
+          }
+        }
+      }
+    },
+    "thumbnailOverlays": [
+      {
+        "thumbnailOverlayTimeStatusRenderer": {
+          "text": {
+            "accessibility": {
+              "accessibilityData": {
+                "label": "1 घण्टा, 15 मिनेट, 39 सेकेन्ड"
+              }
+            },
+            "simpleText": "1:15:39"
+          },
+          "style": "DEFAULT"
+        }
+      },
+      {
+        "thumbnailOverlayToggleButtonRenderer": {
+          "isToggled": false,
+          "untoggledIcon": {
+            "iconType": "WATCH_LATER"
+          },
+          "toggledIcon": {
+            "iconType": "CHECK"
+          },
+          "untoggledTooltip": "पछि हेर्नुहोस्",
+          "toggledTooltip": "थपियो",
+          "untoggledServiceEndpoint": {
+            "clickTrackingParams": "CPQDEPnnAxgCIhMIncyF5sSZkgMVnkX1BR3IFRccygEEFeTTqQ==",
+            "commandMetadata": {
+              "webCommandMetadata": {
+                "sendPost": true,
+                "apiUrl": "/youtubei/v1/browse/edit_playlist"
+              }
+            },
+            "playlistEditEndpoint": {
+              "playlistId": "WL",
+              "actions": [
+                {
+                  "addedVideoId": "ykfQD1_WPBQ",
+                  "action": "ACTION_ADD_VIDEO"
+                }
+              ]
+            }
+          },
+          "toggledServiceEndpoint": {
+            "clickTrackingParams": "CPQDEPnnAxgCIhMIncyF5sSZkgMVnkX1BR3IFRccygEEFeTTqQ==",
+            "commandMetadata": {
+              "webCommandMetadata": {
+                "sendPost": true,
+                "apiUrl": "/youtubei/v1/browse/edit_playlist"
+              }
+            },
+            "playlistEditEndpoint": {
+              "playlistId": "WL",
+              "actions": [
+                {
+                  "action": "ACTION_REMOVE_VIDEO_BY_VIDEO_ID",
+                  "removedVideoId": "ykfQD1_WPBQ"
+                }
+              ]
+            }
+          },
+          "untoggledAccessibility": {
+            "accessibilityData": {
+              "label": "पछि हेर्नुहोस्"
+            }
+          },
+          "toggledAccessibility": {
+            "accessibilityData": {
+              "label": "थपियो"
+            }
+          },
+          "trackingParams": "CPQDEPnnAxgCIhMIncyF5sSZkgMVnkX1BR3IFRcc"
+        }
+      },
+      {
+        "thumbnailOverlayToggleButtonRenderer": {
+          "untoggledIcon": {
+            "iconType": "ADD_TO_QUEUE_TAIL"
+          },
+          "toggledIcon": {
+            "iconType": "PLAYLIST_ADD_CHECK"
+          },
+          "untoggledTooltip": "लाइनमा हाल्नुहोस्",
+          "toggledTooltip": "थपियो",
+          "untoggledServiceEndpoint": {
+            "clickTrackingParams": "CPMDEMfsBBgDIhMIncyF5sSZkgMVnkX1BR3IFRccygEEFeTTqQ==",
+            "commandMetadata": {
+              "webCommandMetadata": {
+                "sendPost": true
+              }
+            },
+            "signalServiceEndpoint": {
+              "signal": "CLIENT_SIGNAL",
+              "actions": [
+                {
+                  "clickTrackingParams": "CPMDEMfsBBgDIhMIncyF5sSZkgMVnkX1BR3IFRccygEEFeTTqQ==",
+                  "addToPlaylistCommand": {
+                    "openMiniplayer": true,
+                    "videoId": "ykfQD1_WPBQ",
+                    "listType": "PLAYLIST_EDIT_LIST_TYPE_QUEUE",
+                    "onCreateListCommand": {
+                      "clickTrackingParams": "CPMDEMfsBBgDIhMIncyF5sSZkgMVnkX1BR3IFRccygEEFeTTqQ==",
+                      "commandMetadata": {
+                        "webCommandMetadata": {
+                          "sendPost": true,
+                          "apiUrl": "/youtubei/v1/playlist/create"
+                        }
+                      },
+                      "createPlaylistServiceEndpoint": {
+                        "videoIds": [
+                          "ykfQD1_WPBQ"
+                        ],
+                        "params": "CAQ%3D"
+                      }
+                    },
+                    "videoIds": [
+                      "ykfQD1_WPBQ"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "untoggledAccessibility": {
+            "accessibilityData": {
+              "label": "लाइनमा हाल्नुहोस्"
+            }
+          },
+          "toggledAccessibility": {
+            "accessibilityData": {
+              "label": "थपियो"
+            }
+          },
+          "trackingParams": "CPMDEMfsBBgDIhMIncyF5sSZkgMVnkX1BR3IFRcc"
+        }
+      },
+      {
+        "thumbnailOverlayNowPlayingRenderer": {
+          "text": {
+            "runs": [
+              {
+                "text": "हाल प्ले भइरहेको"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "thumbnailOverlayLoadingPreviewRenderer": {
+          "text": {
+            "runs": [
+              {
+                "text": "प्ले गर्न होभर गरिराख्नुहोस्"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "detailedMetadataSnippets": [
+      {
+        "snippetText": {
+          "runs": [
+            {
+              "text": "To cut through the noise around AI, we brought in two experts shaping the field: Adam Brown and "
+            },
+            {
+              "text": "Yann LeCun",
+              "bold": true
+            },
+            {
+              "text": ". For the latest ..."
+            }
+          ]
+        },
+        "snippetHoverText": {
+          "runs": [
+            {
+              "text": "भिडियोको वर्णनबाट लिइएको"
+            }
+          ]
+        },
+        "maxOneLine": false
+      }
+    ],
+    "inlinePlaybackEndpoint": {
+      "clickTrackingParams": "CPIDENwwGAAiEwidzIXmxJmSAxWeRfUFHcgVFxwyBnNlYXJjaFIKeWFubiBsZWN1bpoBAxD0JMoBBBXk06k=",
+      "commandMetadata": {
+        "webCommandMetadata": {
+          "url": "/watch?v=ykfQD1_WPBQ&pp=YAHIAQGiBhUBV_ENTV1YQRJjdkSnYgngyPsn-e8%3D",
+          "webPageType": "WEB_PAGE_TYPE_WATCH",
+          "rootVe": 3832
+        }
+      },
+      "watchEndpoint": {
+        "videoId": "ykfQD1_WPBQ",
+        "params": "qgMKeWFubiBsZWN1broDCwiN5-6py-nb7uYBugMLCLr4s--8kPj_4wG6AwsIl5SPgNXr4PfuAboDCwj405zI2MrQ-aoBugMKCJvXtLjT-tnZBroDCwi4pdKr8ejgpMkBugMKCNfA_YG35rCVe7oDCgi2r-nfpPKXmxG6AwoI7r-Q-a6w8aRFugMKCO7GyoOuwaOySLoDCginqNeTpYKztki6AyQSIlBMODBJNDFvVnhnbEstLWlzMTdVaG9IVm9zT0xGRUp6S1G6AwoI3sCBsPzoqY8CugMLCPmRkfGv4bLj5AG6AwsI543BgI2B_-6QAboDCgiTv8GoqN3Qpze6AwsI2fmq2_Pu18K0AboDCgiBv-WIj-KMwWu6AwoI-oqf5bC9s_0B8gMFDVR3cj0%3D",
+        "playerParams": "YAHIAQGiBhUBV_ENTV1YQRJjdkSnYgngyPsn-e8%3D",
+        "playerExtraUrlParams": [
+          {
+            "key": "inline",
+            "value": "1"
+          }
+        ],
+        "watchEndpointSupportedOnesieConfig": {
+          "html5PlaybackOnesieConfig": {
+            "commonConfig": {
+              "url": "https://rr3---sn-qi4pcxgoxu-cf5e.googlevideo.com/initplayback?source=youtube&oeis=1&c=WEB&oad=3200&ovd=3200&oaad=11000&oavd=11000&ocs=700&oewis=1&oputc=1&ofpcc=1&msp=1&odepv=1&id=ca47d00f5fd63c14&ip=2405%3Aacc0%3A1504%3Ad795%3A2cc1%3A7a95%3Aa054%3Abb4e&initcwndbps=1247500&mt=1768891486&oweuc=&pxtags=Cg4KAnR4Egg1MTUzOTgzMA&rxtags=Cg4KAnR4Egg1MTUzOTgzMA%2CCg4KAnR4Egg1MTUzOTgzMQ"
+            }
+          }
+        }
+      }
+    },
+    "searchVideoResultEntityKey": "Egt5a2ZRRDFfV1BCUSDnAigB",
+    "avatar": {
+      "decoratedAvatarViewModel": {
+        "avatar": {
+          "avatarViewModel": {
+            "image": {
+              "sources": [
+                {
+                  "url": "https://yt3.ggpht.com/ExBhQwEp2wExUdDyMJQ86iSiAmrDsvbX-Bxxn5Whg84ndlHsUGzBZmJXIgKUm5OnBi1EQAxV=s68-c-k-c0x00ffffff-no-rj",
+                  "width": 68,
+                  "height": 68
+                }
+              ]
+            },
+            "avatarImageSize": "AVATAR_SIZE_M"
+          }
+        },
+        "a11yLabel": "Pioneer Works नामक च्यानलमा जानुहोस्",
+        "rendererContext": {
+          "commandContext": {
+            "onTap": {
+              "innertubeCommand": {
+                "clickTrackingParams": "CPIDENwwGAAiEwidzIXmxJmSAxWeRfUFHcgVFxzKAQQV5NOp",
+                "commandMetadata": {
+                  "webCommandMetadata": {
+                    "url": "/@PioneerWorksVideo",
+                    "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                    "rootVe": 3611,
+                    "apiUrl": "/youtubei/v1/browse"
+                  }
+                },
+                "browseEndpoint": {
+                  "browseId": "UCvz10aafWdDEvO_4ehcr0jQ",
+                  "canonicalBaseUrl": "/@PioneerWorksVideo"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
