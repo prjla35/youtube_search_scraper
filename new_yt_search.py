@@ -1,22 +1,23 @@
-import requests
+import aiohttp
+import asyncio
 import re
 import json
-import time
-from concurrent.futures import ThreadPoolExecutor
 
-headers = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0"
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0 Safari/537.36",
+    "Accept-Language": "en-US,en;q=0.9"
 }
 
-def get_video_details(video_id):
+async def get_video_details(session, video_id):
     try:
         url = f"https://www.youtube.com/watch?v={video_id}"
-        resp = requests.get(url, headers=headers, params={"hl": "en"}, timeout=10)
-        
-        match = re.search(r'ytInitialPlayerResponse\s*=\s*({.+?})\s*;', resp.text, re.DOTALL)
+        async with session.get(url, params={"hl": "en", "gl": "US"}) as resp:
+            text = await resp.text()
+
+        match = re.search(r'ytInitialPlayerResponse\s*=\s*({.+?})\s*;', text, re.DOTALL)
         if not match:
             return None
-        
+            
         data = json.loads(match.group(1))
         details = data.get('videoDetails', {})
         micro = data.get('microformat', {}).get('playerMicroformatRenderer', {})
@@ -34,63 +35,66 @@ def get_video_details(video_id):
     except:
         return None
 
-def search_youtube(query, limit=50):
-    url = f"https://www.youtube.com/results?search_query={query.replace(' ', '+')}"
-    resp = requests.get(url, headers=headers)
-    
-    match = re.search(r"ytInitialData\s*=\s*(\{.*?\});", resp.text, re.DOTALL)
-    data = json.loads(match.group(1))
-    
-    api_key = re.search(r'"INNERTUBE_API_KEY":"([^"]+)"', resp.text).group(1)
-    version = re.search(r'"INNERTUBE_CLIENT_VERSION":"([^"]+)"', resp.text).group(1)
-    
-    section = data["contents"]["twoColumnSearchResultsRenderer"]["primaryContents"]["sectionListRenderer"]["contents"]
-    
-    with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(section, f, indent=2, ensure_ascii=False)
+async def search_youtube(query, limit=50):
+    async with aiohttp.ClientSession(headers=HEADERS) as session:
+        url = f"https://www.youtube.com/results?search_query={query.replace(' ', '+')}"
+        async with session.get(url, params={"hl": "en", "gl": "US"}) as resp:
+            text = await resp.text()
+            
+        match = re.search(r"ytInitialData\s*=\s*(\{.*?\});", text, re.DOTALL)
+        if not match: return []
+        data = json.loads(match.group(1))
         
-    video_ids = []
-    token = None
-    
-    for item in section:
-        if "itemSectionRenderer" in item:
-            for v in item["itemSectionRenderer"]["contents"]:
-                if "videoRenderer" in v:
-                    video_ids.append(v["videoRenderer"].get("videoId"))
-        elif "continuationItemRenderer" in item:
-            token = item["continuationItemRenderer"]["continuationEndpoint"]["continuationCommand"]["token"]
-    
-    while token and len(video_ids) < limit:
-        resp = requests.post(
-            f"https://www.youtube.com/youtubei/v1/search?key={api_key}",
-            json={"context": {"client": {"clientName": "WEB", "clientVersion": version}}, "continuation": token},
-            headers=headers
-        )
-        next_data = resp.json()
+        api_key = re.search(r'"INNERTUBE_API_KEY":"([^"]+)"', text).group(1)
+        client_ver = re.search(r'"INNERTUBE_CLIENT_VERSION":"([^"]+)"', text).group(1)
+        
+        tabs = data["contents"]["twoColumnSearchResultsRenderer"]["primaryContents"]["sectionListRenderer"]["contents"]
+        video_ids = []
         token = None
-        for cmd in next_data.get("onResponseReceivedCommands", []):
-            if "appendContinuationItemsAction" in cmd:
-                for item in cmd["appendContinuationItemsAction"].get("continuationItems", []):
+        
+        for item in tabs:
+            if "itemSectionRenderer" in item:
+                for v in item["itemSectionRenderer"]["contents"]:
+                    if "videoRenderer" in v:
+                        video_ids.append(v["videoRenderer"]["videoId"])
+            elif "continuationItemRenderer" in item:
+                token = item["continuationItemRenderer"]["continuationEndpoint"]["continuationCommand"]["token"]
+        
+        while token and len(video_ids) < limit:
+            post_url = f"https://www.youtube.com/youtubei/v1/search?key={api_key}"
+            payload = {
+                "context": {
+                    "client": {
+                        "clientName": "WEB", 
+                        "clientVersion": client_ver,
+                        "hl": "en",
+                        "gl": "US"
+                    }
+                }, 
+                "continuation": token
+            }
+            
+            async with session.post(post_url, json=payload) as resp:
+                next_data = await resp.json()
+                
+            token = None
+            for cmd in next_data.get("onResponseReceivedCommands", []):
+                items = cmd.get("appendContinuationItemsAction", {}).get("continuationItems", [])
+                for item in items:
                     if "itemSectionRenderer" in item:
                         for v in item["itemSectionRenderer"]["contents"]:
-                            if "videoRenderer" in v and len(video_ids) < limit:
-                                video_ids.append(v["videoRenderer"].get("videoId"))
+                            if "videoRenderer" in v:
+                                video_ids.append(v["videoRenderer"]["videoId"])
                     elif "continuationItemRenderer" in item:
                         token = item["continuationItemRenderer"]["continuationEndpoint"]["continuationCommand"]["token"]
-    
-    video_ids = [vid for vid in video_ids if vid]
-    results = []
-    
-    with ThreadPoolExecutor(max_workers=4) as executor:
-        for info in executor.map(get_video_details, video_ids):
-            if info:
-                results.append(info)
-                
-    return results
+                        
+        tasks = [get_video_details(session, vid) for vid in video_ids[:limit]]
+        results = await asyncio.gather(*tasks)
+        return [r for r in results if r]
 
 if __name__ == "__main__":
     keyword = "pink floyd"
-    results = search_youtube(keyword, limit=50)
+    results = asyncio.run(search_youtube(keyword, limit=50))
     print(f" {len(results)} videos found and processed")
     
     with open(f"{keyword}_results.json", "w", encoding="utf-8") as f:
