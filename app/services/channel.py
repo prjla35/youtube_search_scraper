@@ -37,97 +37,106 @@ def parse_youtube_count(text: Optional[str]) -> Optional[int]:
     except Exception:
         return None
 
+from collections import deque
+
 def search_dict(partial: Any, search_key: str):
-    stack = [partial]
-    while stack:
-        cur = stack.pop()
+    queue = deque([partial])
+    while queue:
+        cur = queue.popleft()
         if isinstance(cur, dict):
             for k, v in cur.items():
                 if k == search_key:
                     yield v
                 else:
-                    stack.append(v)
+                    queue.append(v)
         elif isinstance(cur, list):
-            stack.extend(cur)
+            queue.extend(cur)
 
 def _extract_recent_videos(data: dict, max_videos: int = 10) -> List[ChannelVideoItem]:
     videos = []
     seen = set()
+    queue = deque([data])
 
-    # 1. Classic videoRenderer
-    for v in search_dict(data, "videoRenderer"):
-        vid_id = v.get("videoId")
-        if not vid_id or vid_id in seen:
-            continue
-        seen.add(vid_id)
+    while queue and len(videos) < max_videos:
+        cur = queue.popleft()
+        if isinstance(cur, dict):
+            # 1. Classic videoRenderer
+            if "videoRenderer" in cur:
+                v = cur["videoRenderer"]
+                vid_id = v.get("videoId")
+                if vid_id and vid_id not in seen:
+                    seen.add(vid_id)
+                    title = v.get("title", {}).get("runs", [{}])[0].get("text") or v.get("title", {}).get("simpleText", "Untitled")
+                    thumbs = v.get("thumbnail", {}).get("thumbnails", [])
+                    thumb_url = thumbs[-1].get("url") if thumbs else f"https://i.ytimg.com/vi/{vid_id}/hqdefault.jpg"
+                    views_text = v.get("viewCountText", {}).get("simpleText")
+                    published_text = v.get("publishedTimeText", {}).get("simpleText")
+                    duration_text = v.get("lengthText", {}).get("simpleText")
 
-        title = v.get("title", {}).get("runs", [{}])[0].get("text") or v.get("title", {}).get("simpleText", "Untitled")
-        thumbs = v.get("thumbnail", {}).get("thumbnails", [])
-        thumb_url = thumbs[-1].get("url") if thumbs else f"https://i.ytimg.com/vi/{vid_id}/hqdefault.jpg"
-        views_text = v.get("viewCountText", {}).get("simpleText")
-        published_text = v.get("publishedTimeText", {}).get("simpleText")
-        duration_text = v.get("lengthText", {}).get("simpleText")
+                    videos.append(ChannelVideoItem(
+                        video_id=vid_id,
+                        title=title,
+                        thumbnail_url=thumb_url,
+                        views=parse_youtube_count(views_text),
+                        views_text=views_text,
+                        published_text=published_text,
+                        duration_text=duration_text,
+                        url=f"https://www.youtube.com/watch?v={vid_id}"
+                    ))
+                    if len(videos) >= max_videos:
+                        break
 
-        videos.append(ChannelVideoItem(
-            video_id=vid_id,
-            title=title,
-            thumbnail_url=thumb_url,
-            views=parse_youtube_count(views_text),
-            views_text=views_text,
-            published_text=published_text,
-            duration_text=duration_text,
-            url=f"https://www.youtube.com/watch?v={vid_id}"
-        ))
-        if len(videos) >= max_videos:
-            return videos
+            # 2. Modern lockupViewModel (YouTube 2024/2026 format)
+            if "lockupViewModel" in cur:
+                lockup = cur["lockupViewModel"]
+                if lockup.get("contentType") == "LOCKUP_CONTENT_TYPE_VIDEO":
+                    vid_id = lockup.get("contentId")
+                    if vid_id and vid_id not in seen:
+                        seen.add(vid_id)
+                        meta = lockup.get("metadata", {}).get("lockupMetadataViewModel", {})
+                        title = meta.get("title", {}).get("content", "Untitled")
 
-    # 2. Modern lockupViewModel (YouTube 2024/2026 format)
-    for lockup in search_dict(data, "lockupViewModel"):
-        if lockup.get("contentType") != "LOCKUP_CONTENT_TYPE_VIDEO":
-            continue
-        vid_id = lockup.get("contentId")
-        if not vid_id or vid_id in seen:
-            continue
-        seen.add(vid_id)
+                        views_text = None
+                        published_text = None
+                        rows = meta.get("metadata", {}).get("contentMetadataViewModel", {}).get("metadataRows", [])
+                        for r in rows:
+                            parts = [p.get("text", {}).get("content") for p in r.get("metadataParts", []) if p.get("text", {}).get("content")]
+                            for part in parts:
+                                if "view" in part.lower():
+                                    views_text = part
+                                elif "ago" in part.lower() or "streamed" in part.lower():
+                                    published_text = part
 
-        meta = lockup.get("metadata", {}).get("lockupMetadataViewModel", {})
-        title = meta.get("title", {}).get("content", "Untitled")
+                        image_sources = lockup.get("contentImage", {}).get("thumbnailViewModel", {}).get("image", {}).get("sources", [])
+                        thumb_url = image_sources[-1].get("url") if image_sources else f"https://i.ytimg.com/vi/{vid_id}/hqdefault.jpg"
 
-        views_text = None
-        published_text = None
-        rows = meta.get("metadata", {}).get("contentMetadataViewModel", {}).get("metadataRows", [])
-        for r in rows:
-            parts = [p.get("text", {}).get("content") for p in r.get("metadataParts", []) if p.get("text", {}).get("content")]
-            for part in parts:
-                if "view" in part.lower():
-                    views_text = part
-                elif "ago" in part.lower() or "streamed" in part.lower():
-                    published_text = part
+                        duration_text = None
+                        overlays = lockup.get("contentImage", {}).get("thumbnailViewModel", {}).get("overlays", [])
+                        for ov in overlays:
+                            badges = ov.get("thumbnailBottomOverlayViewModel", {}).get("badges", [])
+                            for b in badges:
+                                badge_text = b.get("thumbnailBadgeViewModel", {}).get("text")
+                                if badge_text and ":" in badge_text:
+                                    duration_text = badge_text
 
-        image_sources = lockup.get("contentImage", {}).get("thumbnailViewModel", {}).get("image", {}).get("sources", [])
-        thumb_url = image_sources[-1].get("url") if image_sources else f"https://i.ytimg.com/vi/{vid_id}/hqdefault.jpg"
+                        videos.append(ChannelVideoItem(
+                            video_id=vid_id,
+                            title=title,
+                            thumbnail_url=thumb_url,
+                            views=parse_youtube_count(views_text),
+                            views_text=views_text,
+                            published_text=published_text,
+                            duration_text=duration_text,
+                            url=f"https://www.youtube.com/watch?v={vid_id}"
+                        ))
+                        if len(videos) >= max_videos:
+                            break
 
-        duration_text = None
-        overlays = lockup.get("contentImage", {}).get("thumbnailViewModel", {}).get("overlays", [])
-        for ov in overlays:
-            badges = ov.get("thumbnailBottomOverlayViewModel", {}).get("badges", [])
-            for b in badges:
-                badge_text = b.get("thumbnailBadgeViewModel", {}).get("text")
-                if badge_text and ":" in badge_text:
-                    duration_text = badge_text
-
-        videos.append(ChannelVideoItem(
-            video_id=vid_id,
-            title=title,
-            thumbnail_url=thumb_url,
-            views=parse_youtube_count(views_text),
-            views_text=views_text,
-            published_text=published_text,
-            duration_text=duration_text,
-            url=f"https://www.youtube.com/watch?v={vid_id}"
-        ))
-        if len(videos) >= max_videos:
-            return videos
+            for v in cur.values():
+                if isinstance(v, (dict, list)):
+                    queue.append(v)
+        elif isinstance(cur, list):
+            queue.extend(cur)
 
     return videos
 
@@ -190,22 +199,34 @@ async def scrape_channel(identifier: str, include_videos: bool = True, max_video
 
     recent_videos: List[ChannelVideoItem] = []
     if include_videos:
-        # Check if videos are present on current page
-        recent_videos = _extract_recent_videos(data, max_videos=max_videos)
-        
-        # If no videos found on main page (e.g. channel has featured tab), fetch /videos tab
-        if not recent_videos:
+        # Prioritize /videos tab to guarantee reverse-chronological latest uploads (Home tab features old/popular videos)
+        tab_urls = []
+        base_url = (vanity_url or channel_url).rstrip("/")
+        if base_url.endswith("/videos"):
+            tab_urls.append(base_url)
+        else:
+            tab_urls.append(f"{base_url}/videos")
+
+        if channel_id:
+            ch_videos_url = f"https://www.youtube.com/channel/{channel_id}/videos"
+            if ch_videos_url not in tab_urls:
+                tab_urls.append(ch_videos_url)
+
+        for v_url in tab_urls:
             try:
-                base_url = channel_url.rstrip("/")
-                if not base_url.endswith("/videos"):
-                    videos_tab_url = f"{base_url}/videos"
-                    tab_html = await http_client.get_text(videos_tab_url)
-                    tab_match = re.search(YT_INITIAL_DATA_RE, tab_html, re.DOTALL)
-                    if tab_match:
-                        tab_data = json.loads(tab_match.group(1))
-                        recent_videos = _extract_recent_videos(tab_data, max_videos=max_videos)
+                tab_html = await http_client.get_text(v_url)
+                tab_match = re.search(YT_INITIAL_DATA_RE, tab_html, re.DOTALL)
+                if tab_match:
+                    tab_data = json.loads(tab_match.group(1))
+                    recent_videos = _extract_recent_videos(tab_data, max_videos=max_videos)
+                    if recent_videos:
+                        break
             except Exception:
-                pass
+                continue
+
+        # Fallback to main page if /videos tab returned no videos
+        if not recent_videos:
+            recent_videos = _extract_recent_videos(data, max_videos=max_videos)
 
     return ChannelResponse(
         channel_id=channel_id,
