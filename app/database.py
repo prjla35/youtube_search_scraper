@@ -1,5 +1,6 @@
 import os
 import aiosqlite
+from datetime import datetime, timezone
 from typing import Optional, List, Dict, Any
 from app.config import settings
 
@@ -96,6 +97,19 @@ class DatabaseManager:
                 await db.executescript(create_competitors + "\n" + create_snapshots)
                 await db.commit()
 
+    def _prepare_pg_args(self, args: tuple) -> list:
+        normalized = []
+        for a in args:
+            if isinstance(a, str) and len(a) >= 19 and ("T" in a or "-" in a):
+                try:
+                    dt = datetime.fromisoformat(a)
+                    normalized.append(dt)
+                    continue
+                except (ValueError, TypeError):
+                    pass
+            normalized.append(a)
+        return normalized
+
     async def execute(self, query: str, *args) -> None:
         await self.ensure_ready()
         if self.is_postgres:
@@ -104,8 +118,9 @@ class DatabaseManager:
             if "?" in query:
                 for idx in range(1, len(args) + 1):
                     pg_query = pg_query.replace("?", f"${idx}", 1)
+            pg_args = self._prepare_pg_args(args)
             async with self.pg_pool.acquire() as conn:
-                await conn.execute(pg_query, *args)
+                await conn.execute(pg_query, *pg_args)
         else:
             async with aiosqlite.connect(self.sqlite_path) as db:
                 await db.execute(query, args)
@@ -118,9 +133,17 @@ class DatabaseManager:
             if "?" in query:
                 for idx in range(1, len(args) + 1):
                     pg_query = pg_query.replace("?", f"${idx}", 1)
+            pg_args = self._prepare_pg_args(args)
             async with self.pg_pool.acquire() as conn:
-                rows = await conn.fetch(pg_query, *args)
-                return [dict(r) for r in rows]
+                rows = await conn.fetch(pg_query, *pg_args)
+                result = []
+                for r in rows:
+                    d = dict(r)
+                    for k, v in d.items():
+                        if isinstance(v, datetime):
+                            d[k] = v.isoformat()
+                    result.append(d)
+                return result
         else:
             async with aiosqlite.connect(self.sqlite_path) as db:
                 db.row_factory = aiosqlite.Row
